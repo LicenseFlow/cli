@@ -3,6 +3,7 @@
  */
 
 import axios, { AxiosInstance, AxiosError } from 'axios';
+import { canonicalUrlFor } from './endpoints.js';
 import { getApiEndpoint, getApiKey } from './config';
 
 export interface ApiResponse<T = unknown> {
@@ -77,7 +78,7 @@ export function createClient(): AxiosInstance {
   const apiKey = getApiKey();
   const endpoint = getApiEndpoint();
 
-  return axios.create({
+  const client = axios.create({
     baseURL: endpoint,
     headers: {
       'Content-Type': 'application/json',
@@ -85,6 +86,27 @@ export function createClient(): AxiosInstance {
     },
     timeout: 30000,
   });
+
+  // v2.3: canonical REST paths on the LicenseFlow gateway, one legacy fallback.
+  client.interceptors.request.use((req) => {
+    const url = req.url ?? '';
+    if (!(req as any).__lfLegacy && !/^https?:/i.test(url)) {
+      const canonical = canonicalUrlFor(req.baseURL ?? endpoint, url);
+      if (canonical) {
+        (req as any).__lfLegacyUrl = url;
+        req.url = canonical;
+      }
+    }
+    return req;
+  });
+  client.interceptors.response.use(undefined, (error: AxiosError) => {
+    const req: any = error.config;
+    if (error.response?.status === 404 && !error.response.headers?.['x-licenseflow-route'] && req?.__lfLegacyUrl && !req.__lfLegacy) {
+      return client.request({ ...req, url: req.__lfLegacyUrl, __lfLegacy: true });
+    }
+    return Promise.reject(error);
+  });
+  return client;
 }
 
 export async function activateLicense(
