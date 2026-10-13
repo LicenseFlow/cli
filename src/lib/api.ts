@@ -3,7 +3,7 @@
  */
 
 import axios, { AxiosInstance, AxiosError } from 'axios';
-import { canonicalUrlFor } from './endpoints.js';
+import { canonicalUrlFor } from './endpoints';
 import { getApiEndpoint, getApiKey } from './config';
 
 export interface ApiResponse<T = unknown> {
