@@ -43,7 +43,7 @@
     "commander": "^11.1.0",
     "conf": "^12.0.0",
     "ora": "^8.0.1",
-    "systeminformation": "^5.21.0",
+    "systeminformation": "^5.33.15",
     "table": "^6.8.1"
   },
   "devDependencies": {
