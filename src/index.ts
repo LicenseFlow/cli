@@ -36,6 +36,7 @@ import { policyCommand } from './commands/policy';
 import { airgapCommand } from './commands/airgap';
 import { auditCommand } from './commands/audit';
 import { providerCommand } from './commands/provider';
+import { soc2Command } from './commands/soc2';
 
 const program = new Command();
 
@@ -67,6 +68,7 @@ program.addCommand(policyCommand);
 program.addCommand(providerCommand);
 program.addCommand(airgapCommand);
 program.addCommand(auditCommand);
+program.addCommand(soc2Command);
 
 // Parse arguments
 program.parse(process.argv);
