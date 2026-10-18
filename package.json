@@ -16,6 +16,7 @@
     "pkg:linux": "pkg dist/index.js --targets node18-linux-x64 --output bin/licenseflow-linux",
     "pkg:all": "npm run build && npm run pkg:win && npm run pkg:mac && npm run pkg:linux",
     "test": "vitest run",
+    "test:bundle": "tsx src/index.ts soc2 verify-bundle fixtures/evidence-bundle.json",
     "lint": "eslint src/"
   },
   "keywords": [
