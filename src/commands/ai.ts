@@ -172,6 +172,86 @@ aiCommand
     }
   });
 
+// 3.5. ai kill-switch:test <target>
+aiCommand
+  .command('kill-switch:test <target>')
+  .description('Diagnostic probe checking whether an agent, model, or tool is halted by an active kill switch')
+  .option('-t, --type <type>', 'Target type: agent, model, tool, license', 'agent')
+  .option('-e, --environment <env>', 'Environment to probe', 'production')
+  .option('--json', 'Output response in JSON format')
+  .action(async (target: string, options: { type: string; environment: string; json?: boolean }) => {
+    const apiKey = getApiKey();
+    if (!apiKey) {
+      log.error('API key required. Run `licenseflow config set apiKey <key>` first.');
+      process.exit(1);
+    }
+
+    const spinner = ora(`Testing kill switch status for ${options.type} '${target}'...`).start();
+    const startTime = performance.now();
+    try {
+      const endpoint = getApiEndpoint();
+
+      const streamRes = await fetch(`${endpoint}/functions/v1/v1-stream-revocations`, {
+        headers: {
+          'x-api-key': apiKey,
+          'Authorization': `Bearer ${apiKey}`,
+        },
+      });
+
+      let activeRevocation: any = null;
+      if (streamRes.ok) {
+        const feed = (await streamRes.json()) as any;
+        const events: any[] = feed?.events || feed?.kill_switches || [];
+        activeRevocation = events.find(
+          (e: any) =>
+            e.identifier === target ||
+            e.target_identifier === target ||
+            e.identifier === '*' ||
+            e.identifier === 'org_all'
+        );
+      }
+
+      const latencyMs = Math.round((performance.now() - startTime) * 100) / 100;
+      spinner.stop();
+
+      const isQuarantined = !!activeRevocation;
+      const result = {
+        target,
+        type: options.type,
+        quarantined: isQuarantined,
+        status: isQuarantined ? 'QUARANTINED' : 'OPERATIONAL',
+        reason: activeRevocation?.reason || (isQuarantined ? 'Active kill switch' : 'Normal execution permitted'),
+        latency_ms: latencyMs,
+        tested_at: new Date().toISOString(),
+      };
+
+      if (options.json) {
+        console.log(JSON.stringify(result, null, 2));
+        return;
+      }
+
+      printHeader('AI Agent Swarm Kill-Switch Diagnostic Test');
+      printKeyValue('Target', chalk.bold(target));
+      printKeyValue('Type', options.type);
+      printKeyValue(
+        'Status',
+        isQuarantined ? chalk.red.bold('QUARANTINED (DENIED)') : chalk.green.bold('OPERATIONAL (ALLOWED)')
+      );
+      printKeyValue('Reason', result.reason);
+      printKeyValue('Diagnostic Latency', `${latencyMs} ms`);
+
+      if (isQuarantined) {
+        log.error(`Agent swarm '${target}' is actively blocked from calling tools and LLM gateways.`);
+      } else {
+        log.success(`Agent swarm '${target}' is ready and unblocked.`);
+      }
+    } catch (err: any) {
+      spinner.stop();
+      log.error(`Diagnostic probe failed: ${err.message}`);
+      process.exit(1);
+    }
+  });
+
 // 4. ai route:set
 aiCommand
   .command('route:set')
