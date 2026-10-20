@@ -3,6 +3,7 @@
  */
 
 import axios, { AxiosInstance, AxiosError } from 'axios';
+import { AuditLogger } from './auditLog';
 import { canonicalUrlFor } from './endpoints';
 import { getApiEndpoint, getApiKey } from './config';
 
@@ -87,9 +88,12 @@ export function createClient(): AxiosInstance {
     timeout: 30000,
   });
 
+  const audit = new AuditLogger({ actor: 'user' });
   // v2.3: canonical REST paths on the LicenseFlow gateway, one legacy fallback.
   client.interceptors.request.use((req) => {
     const url = req.url ?? '';
+    (req as any).__lfStarted ??= Date.now();
+    (req as any).__lfAction ??= url.split('?')[0].split('/').filter(Boolean).slice(0, 3).join('.');
     if (!(req as any).__lfLegacy && !/^https?:/i.test(url)) {
       const canonical = canonicalUrlFor(req.baseURL ?? endpoint, url);
       if (canonical) {
@@ -99,11 +103,24 @@ export function createClient(): AxiosInstance {
     }
     return req;
   });
-  client.interceptors.response.use(undefined, (error: AxiosError) => {
+  const record = (req: any, status?: number, requestId?: string) => {
+    let body: Record<string, unknown> = {};
+    try { body = typeof req?.data === 'string' ? JSON.parse(req.data) : req?.data ?? {}; } catch { /* no payload logging */ }
+    void audit.write({ action: req?.__lfAction ?? 'request', license: String(body.license_key ?? body.licenseKey ?? ''),
+      status, result: status && status < 400 ? 'ok' : 'error', durationMs: Date.now() - (req?.__lfStarted ?? Date.now()), requestId });
+  };
+  client.interceptors.response.use((response) => {
+    if (!(response.config as any).__lfAuditDone) {
+      (response.config as any).__lfAuditDone = true;
+      record(response.config, response.status, response.headers['x-request-id']);
+    }
+    return response;
+  }, (error: AxiosError) => {
     const req: any = error.config;
     if (error.response?.status === 404 && !error.response.headers?.['x-licenseflow-route'] && req?.__lfLegacyUrl && !req.__lfLegacy) {
       return client.request({ ...req, url: req.__lfLegacyUrl, __lfLegacy: true });
     }
+    if (req && !req.__lfAuditDone) { req.__lfAuditDone = true; record(req, error.response?.status, error.response?.headers?.['x-request-id']); }
     return Promise.reject(error);
   });
   return client;
