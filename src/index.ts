@@ -44,7 +44,7 @@ const program = new Command();
 program
   .name('licenseflow')
   .description('LicenseFlow CLI - Entitlement, governance, and license control plane')
-  .version('2.4.0');
+  .version('2.3.0');
 
 // Register all commands
 program.addCommand(activateCommand);

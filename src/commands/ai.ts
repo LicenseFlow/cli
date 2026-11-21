@@ -29,7 +29,7 @@ aiCommand
     const spinner = ora(`Encrypting and vaulting ${provider} key...`).start();
     try {
       const endpoint = getApiEndpoint();
-      const res = await fetch(`${endpoint}/functions/v1/vault-keys`, {
+      const res = await fetch(`${endpoint}/functions/v1/v1-vault-kms`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -89,7 +89,7 @@ aiCommand
     const spinner = ora(`Triggering ${options.level.toUpperCase()} kill switch on ${options.target}...`).start();
     try {
       const endpoint = getApiEndpoint();
-      const res = await fetch(`${endpoint}/functions/v1/kill-switch`, {
+      const res = await fetch(`${endpoint}/functions/v1/v1-kill-switch`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -97,6 +97,8 @@ aiCommand
         },
         body: JSON.stringify({
           target_id: options.target,
+          identifier: options.target,
+          scope: 'agent',
           level: options.level,
           reason: options.reason,
           ttl_seconds: parseInt(options.ttl, 10),
@@ -151,7 +153,7 @@ aiCommand
     const spinner = ora('Broadcasting GLOBAL PANIC kill signal...').start();
     try {
       const endpoint = getApiEndpoint();
-      const res = await fetch(`${endpoint}/functions/v1/kill-switch`, {
+      const res = await fetch(`${endpoint}/functions/v1/v1-kill-switch`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -159,6 +161,8 @@ aiCommand
         },
         body: JSON.stringify({
           target_id: '*',
+          identifier: '*',
+          scope: 'tenant',
           level: 'panic',
           reason: 'Global Emergency Quarantine Operator Triggered',
         }),
