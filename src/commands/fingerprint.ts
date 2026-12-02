@@ -3,8 +3,8 @@
  */
 
 import { Command } from 'commander';
-import { collectFingerprint, getSimpleDeviceId, HardwareFingerprint } from '../lib/fingerprint';
-import { log, spinner, printKeyValue, printHeader, formatJson } from '../lib/output';
+import { collectFingerprint, getSimpleDeviceId, HardwareFingerprint } from '../lib/fingerprint.js';
+import { log, spinner, printKeyValue, printHeader, formatJson } from '../lib/output.js';
 import chalk from 'chalk';
 
 export const fingerprintCommand = new Command('fingerprint')

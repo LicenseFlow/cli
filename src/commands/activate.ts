@@ -3,10 +3,10 @@
  */
 
 import { Command } from 'commander';
-import { activateLicense } from '../lib/api';
-import { collectFingerprint, getSimpleDeviceId } from '../lib/fingerprint';
-import { setConfig, getLicenseKey } from '../lib/config';
-import { log, spinner, printKeyValue, printHeader } from '../lib/output';
+import { activateLicense } from '../lib/api.js';
+import { collectFingerprint, getSimpleDeviceId } from '../lib/fingerprint.js';
+import { setConfig, getLicenseKey } from '../lib/config.js';
+import { log, spinner, printKeyValue, printHeader } from '../lib/output.js';
 import { hostname } from 'os';
 
 export const activateCommand = new Command('activate')

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { mkdtempSync, readFileSync, readdirSync, writeFileSync, utimesSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { AuditLogger, formatAuditLine, maskLicense } from '../auditLog';
+import { AuditLogger, formatAuditLine, maskLicense } from '../auditLog.js';
 
 describe('CLI activity files', () => {
   it('keeps only the last four license characters', () => {

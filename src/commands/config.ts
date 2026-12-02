@@ -3,8 +3,8 @@
  */
 
 import { Command } from 'commander';
-import { getConfig, setConfig, clearConfig, getApiEndpoint } from '../lib/config';
-import { log, printKeyValue, printHeader } from '../lib/output';
+import { getConfig, setConfig, clearConfig, getApiEndpoint } from '../lib/config.js';
+import { log, printKeyValue, printHeader } from '../lib/output.js';
 import chalk from 'chalk';
 
 export const configCommand = new Command('config')

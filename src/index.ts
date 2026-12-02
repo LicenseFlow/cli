@@ -14,30 +14,30 @@
  */
 
 import { Command } from 'commander';
-import { activateCommand } from './commands/activate';
-import { deactivateCommand } from './commands/deactivate';
-import { validateCommand } from './commands/validate';
-import { checkoutCommand } from './commands/checkout';
-import { checkinCommand } from './commands/checkin';
-import { statusCommand } from './commands/status';
-import { fingerprintCommand } from './commands/fingerprint';
-import { configCommand } from './commands/config';
-import { creditsCommand } from './commands/credits';
-import { entitlementsCommand } from './commands/entitlements';
-import { releasesCommand } from './commands/releases';
-import { registerIdentityCommands } from './commands/identity';
-import { registerSeatsCommands } from './commands/seats';
-import { cacheCommand } from './commands/cache';
-import { importCommand } from './commands/import';
-import { meterCommand } from './commands/meter';
-import { verifyOfflineCommand } from './commands/verify-offline';
-import { aiCommand } from './commands/ai';
-import { policyCommand } from './commands/policy';
-import { airgapCommand } from './commands/airgap';
-import { auditCommand } from './commands/audit';
-import { providerCommand } from './commands/provider';
-import { soc2Command } from './commands/soc2';
-import { killSwitchCommand } from './commands/killswitch';
+import { activateCommand } from './commands/activate.js';
+import { deactivateCommand } from './commands/deactivate.js';
+import { validateCommand } from './commands/validate.js';
+import { checkoutCommand } from './commands/checkout.js';
+import { checkinCommand } from './commands/checkin.js';
+import { statusCommand } from './commands/status.js';
+import { fingerprintCommand } from './commands/fingerprint.js';
+import { configCommand } from './commands/config.js';
+import { creditsCommand } from './commands/credits.js';
+import { entitlementsCommand } from './commands/entitlements.js';
+import { releasesCommand } from './commands/releases.js';
+import { registerIdentityCommands } from './commands/identity.js';
+import { registerSeatsCommands } from './commands/seats.js';
+import { cacheCommand } from './commands/cache.js';
+import { importCommand } from './commands/import.js';
+import { meterCommand } from './commands/meter.js';
+import { verifyOfflineCommand } from './commands/verify-offline.js';
+import { aiCommand } from './commands/ai.js';
+import { policyCommand } from './commands/policy.js';
+import { airgapCommand } from './commands/airgap.js';
+import { auditCommand } from './commands/audit.js';
+import { providerCommand } from './commands/provider.js';
+import { soc2Command } from './commands/soc2.js';
+import { killSwitchCommand } from './commands/killswitch.js';
 
 const program = new Command();
 

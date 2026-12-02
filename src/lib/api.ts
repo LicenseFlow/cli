@@ -3,9 +3,9 @@
  */
 
 import axios, { AxiosInstance, AxiosError } from 'axios';
-import { AuditLogger } from './auditLog';
-import { canonicalUrlFor } from './endpoints';
-import { getApiEndpoint, getApiKey } from './config';
+import { AuditLogger } from './auditLog.js';
+import { canonicalUrlFor } from './endpoints.js';
+import { getApiEndpoint, getApiKey } from './config.js';
 
 export interface ApiResponse<T = unknown> {
   success: boolean;

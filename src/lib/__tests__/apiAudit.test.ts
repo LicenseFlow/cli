@@ -4,7 +4,7 @@ import { mkdtempSync, readdirSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 vi.mock('../config', () => ({ getApiKey: () => 'lf_test_not_logged', getApiEndpoint: () => 'https://api.licenseflow.dev/v1' }));
-import { createClient } from '../api';
+import { createClient } from '../api.js';
 
 describe('CLI transport activity', () => {
   it('records one final entry when canonical routing falls back', async () => {

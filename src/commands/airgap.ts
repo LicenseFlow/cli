@@ -7,7 +7,7 @@ import chalk from 'chalk';
 import ora from 'ora';
 import * as fs from 'fs';
 import * as crypto from 'crypto';
-import { log, printHeader, printKeyValue } from '../lib/output';
+import { log, printHeader, printKeyValue } from '../lib/output.js';
 
 export const airgapCommand = new Command('airgap')
   .description('Air-Gapped sovereign lease management, machine binding & anti-tamper clock verification');

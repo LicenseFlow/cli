@@ -3,9 +3,9 @@
  */
 
 import { Command } from 'commander';
-import { validateLicense } from '../lib/api';
-import { getLicenseKey } from '../lib/config';
-import { log, spinner, printKeyValue, printHeader, formatJson } from '../lib/output';
+import { validateLicense } from '../lib/api.js';
+import { getLicenseKey } from '../lib/config.js';
+import { log, spinner, printKeyValue, printHeader, formatJson } from '../lib/output.js';
 import chalk from 'chalk';
 
 export const validateCommand = new Command('validate')

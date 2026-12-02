@@ -5,8 +5,8 @@
 import { Command } from 'commander';
 import chalk from 'chalk';
 import ora from 'ora';
-import { getApiEndpoint, getApiKey } from '../lib/config';
-import { log, printHeader, printKeyValue } from '../lib/output';
+import { getApiEndpoint, getApiKey } from '../lib/config.js';
+import { log, printHeader, printKeyValue } from '../lib/output.js';
 
 export const killSwitchCommand = new Command('kill-switch')
   .description('Autonomous emergency kill switches, diagnostic probes, and swarm quarantine');

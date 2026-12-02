@@ -3,10 +3,10 @@
  */
 
 import { Command } from 'commander';
-import { deactivateLicense } from '../lib/api';
-import { getSimpleDeviceId } from '../lib/fingerprint';
-import { getLicenseKey, getConfig, setConfig } from '../lib/config';
-import { log, spinner } from '../lib/output';
+import { deactivateLicense } from '../lib/api.js';
+import { getSimpleDeviceId } from '../lib/fingerprint.js';
+import { getLicenseKey, getConfig, setConfig } from '../lib/config.js';
+import { log, spinner } from '../lib/output.js';
 
 export const deactivateCommand = new Command('deactivate')
   .description('Deactivate a license from this machine')

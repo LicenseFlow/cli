@@ -5,8 +5,8 @@
 import { Command } from 'commander';
 import chalk from 'chalk';
 import ora from 'ora';
-import { meterUsage } from '../lib/api';
-import { getLicenseKey } from '../lib/config';
+import { meterUsage } from '../lib/api.js';
+import { getLicenseKey } from '../lib/config.js';
 
 export const meterCommand = new Command('meter')
   .description('Report consumption/tokens against a metered license or client token')
