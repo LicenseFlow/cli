@@ -5,8 +5,8 @@
 import { Command } from 'commander';
 import chalk from 'chalk';
 import ora from 'ora';
-import { getApiEndpoint, getApiKey } from '../lib/config';
-import { log, printHeader, printKeyValue, formatTable } from '../lib/output';
+import { getApiEndpoint, getApiKey } from '../lib/config.js';
+import { log, printHeader, printKeyValue, formatTable } from '../lib/output.js';
 
 export const policyCommand = new Command('policy')
   .description('Governance policy simulation, templates, and edge evaluation cache');

@@ -11,8 +11,8 @@ import { Command } from 'commander';
 import { readFileSync, existsSync } from 'fs';
 import { resolve } from 'path';
 import chalk from 'chalk';
-import { spinner, printHeader, printKeyValue } from '../lib/output';
-import { importLicensesBatch } from '../lib/api';
+import { spinner, printHeader, printKeyValue } from '../lib/output.js';
+import { importLicensesBatch } from '../lib/api.js';
 
 export const importCommand = new Command('import')
   .description('Import licenses and policies from Keygen.sh, Cryptlex, or CSV');

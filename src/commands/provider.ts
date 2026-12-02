@@ -5,7 +5,7 @@
 import { Command } from 'commander';
 import chalk from 'chalk';
 import ora from 'ora';
-import { log, printHeader, printKeyValue, formatTable } from '../lib/output';
+import { log, printHeader, printKeyValue, formatTable } from '../lib/output.js';
 
 export const providerCommand = new Command('provider')
   .description('Manage AI provider connections (credentials, health, routing)');

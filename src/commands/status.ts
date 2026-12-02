@@ -3,9 +3,9 @@
  */
 
 import { Command } from 'commander';
-import { validateLicense, getLeaseStatus } from '../lib/api';
-import { getLicenseKey, getLeaseKey } from '../lib/config';
-import { log, spinner, printKeyValue, printHeader, formatDuration } from '../lib/output';
+import { validateLicense, getLeaseStatus } from '../lib/api.js';
+import { getLicenseKey, getLeaseKey } from '../lib/config.js';
+import { log, spinner, printKeyValue, printHeader, formatDuration } from '../lib/output.js';
 import chalk from 'chalk';
 
 export const statusCommand = new Command('status')

@@ -1,7 +1,7 @@
 import { Command } from 'commander';
 import chalk from 'chalk';
-import { getConfig } from '../lib/config';
-import { EntitlementCache } from '../lib/cache';
+import { getConfig } from '../lib/config.js';
+import { EntitlementCache } from '../lib/cache.js';
 import * as path from 'node:path';
 import * as os from 'node:os';
 

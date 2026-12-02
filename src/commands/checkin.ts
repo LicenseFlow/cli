@@ -3,9 +3,9 @@
  */
 
 import { Command } from 'commander';
-import { checkinLicense } from '../lib/api';
-import { getLeaseKey, clearLeaseKey } from '../lib/config';
-import { log, spinner, printKeyValue, printHeader, formatDuration } from '../lib/output';
+import { checkinLicense } from '../lib/api.js';
+import { getLeaseKey, clearLeaseKey } from '../lib/config.js';
+import { log, spinner, printKeyValue, printHeader, formatDuration } from '../lib/output.js';
 
 export const checkinCommand = new Command('checkin')
   .description('Release a license lease (check in when done)')

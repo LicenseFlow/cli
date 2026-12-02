@@ -1,6 +1,6 @@
 import { Command } from 'commander';
 import chalk from 'chalk';
-import { createClient } from '../lib/api';
+import { createClient } from '../lib/api.js';
 
 export function registerIdentityCommands(program: Command) {
   const identity = program

@@ -7,7 +7,7 @@ import chalk from 'chalk';
 import ora from 'ora';
 import * as fs from 'fs';
 import * as crypto from 'crypto';
-import { log, printHeader, printKeyValue } from '../lib/output';
+import { log, printHeader, printKeyValue } from '../lib/output.js';
 
 interface MerkleProofSibling {
   hash: string;

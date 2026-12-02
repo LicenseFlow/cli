@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { killSwitchCommand } from '../commands/killswitch';
-import { aiCommand } from '../commands/ai';
+import { killSwitchCommand } from '../commands/killswitch.js';
+import { aiCommand } from '../commands/ai.js';
 
 describe('Auditor & SRE CLI: Kill Switch Diagnostics & Commands', () => {
   it('registers kill-switch top-level command with subcommands', () => {

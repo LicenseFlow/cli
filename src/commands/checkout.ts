@@ -3,9 +3,9 @@
  */
 
 import { Command } from 'commander';
-import { checkoutLicense } from '../lib/api';
-import { getLicenseKey, setLeaseKey } from '../lib/config';
-import { log, spinner, printKeyValue, printHeader, formatDuration } from '../lib/output';
+import { checkoutLicense } from '../lib/api.js';
+import { getLicenseKey, setLeaseKey } from '../lib/config.js';
+import { log, spinner, printKeyValue, printHeader, formatDuration } from '../lib/output.js';
 
 export const checkoutCommand = new Command('checkout')
   .description('Checkout a temporary license lease (for CI/CD pipelines)')
