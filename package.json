@@ -17,7 +17,9 @@
     "pkg:all": "npm run build && npm run pkg:win && npm run pkg:mac && npm run pkg:linux",
     "test": "vitest run",
     "test:bundle": "tsx src/index.ts soc2 verify-bundle fixtures/evidence-bundle.json",
-    "lint": "eslint src/"
+    "lint": "eslint src/",
+    "smoke": "node dist/index.js --version",
+    "prepublishOnly": "npm run build && npm run smoke"
   },
   "keywords": [
     "licenseflow",
