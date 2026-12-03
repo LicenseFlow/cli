@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to the LicenseFlow CLI (`@licenseflow/cli`) will be documented in this file.
+All notable changes to the LicenseFlow CLI (`@licenseflowplus/cli`) will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
@@ -8,6 +8,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ## [2.3.1] - 2026-12-03
+
+### Changed
+- Published as `@licenseflowplus/cli`: the `@licenseflow` npm scope is not available. Install with `npm i -g @licenseflowplus/cli`; the `lf` and `licenseflow` commands are unchanged.
 
 ### Fixed
 - `lf` / `licenseflow` start again. The CLI is now built as a Node ES module (`"type": "module"`, `NodeNext` resolution, `.js` import extensions); 2.3.0 failed on launch with `ERR_MODULE_NOT_FOUND` and could not load at all on Node 18 or 20.

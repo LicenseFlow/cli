@@ -6,10 +6,10 @@ Command-line tool for managing LicenseFlow licenses, activations, and hardware f
 
 ### Via npm (recommended)
 ```bash
-npm install -g @licenseflow/cli
+npm install -g @licenseflowplus/cli
 
 # Or use with npx
-npx @licenseflow/cli --help
+npx @licenseflowplus/cli --help
 ```
 
 ### Standalone Binaries
@@ -164,7 +164,7 @@ jobs:
       - uses: actions/checkout@v4
       
       - name: Install LicenseFlow CLI
-        run: npm install -g @licenseflow/cli
+        run: npm install -g @licenseflowplus/cli
       
       - name: Checkout License
         id: license
@@ -186,7 +186,7 @@ jobs:
 ```yaml
 build:
   script:
-    - npm install -g @licenseflow/cli
+    - npm install -g @licenseflowplus/cli
     - licenseflow checkout $LICENSE_KEY -r "gitlab-$CI_JOB_ID" -t 7200
     - npm run build
   after_script:

@@ -1,5 +1,5 @@
 {
-  "name": "@licenseflow/cli",
+  "name": "@licenseflowplus/cli",
   "version": "2.3.1",
   "description": "LicenseFlow CLI - Entitlement, governance, and license control plane",
   "main": "dist/index.js",
