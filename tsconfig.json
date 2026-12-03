@@ -16,5 +16,5 @@
     "moduleResolution": "NodeNext"
   },
   "include": ["src/**/*"],
-  "exclude": ["node_modules", "dist", "bin"]
+  "exclude": ["node_modules", "dist", "bin", "src/**/__tests__/**", "src/**/*.test.ts"]
 }

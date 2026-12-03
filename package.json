@@ -1,6 +1,6 @@
 {
   "name": "@licenseflow/cli",
-  "version": "2.3.0",
+  "version": "2.3.1",
   "description": "LicenseFlow CLI - Entitlement, governance, and license control plane",
   "main": "dist/index.js",
   "bin": {
@@ -34,7 +34,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/licenseflow/licenseflow-cli"
+    "url": "git+https://github.com/licenseflow/licenseflow-cli.git"
   },
   "homepage": "https://licenseflow.dev",
   "engines": {
