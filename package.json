@@ -11,10 +11,7 @@
     "build": "tsc",
     "dev": "tsx src/index.ts",
     "start": "node dist/index.js",
-    "pkg:win": "pkg dist/index.js --targets node18-win-x64 --output bin/licenseflow-win.exe",
-    "pkg:mac": "pkg dist/index.js --targets node18-macos-x64 --output bin/licenseflow-macos",
-    "pkg:linux": "pkg dist/index.js --targets node18-linux-x64 --output bin/licenseflow-linux",
-    "pkg:all": "npm run build && npm run pkg:win && npm run pkg:mac && npm run pkg:linux",
+    "bundle": "esbuild src/index.ts --bundle --platform=node --format=cjs --target=node22 --outfile=sea/licenseflow.cjs",
     "test": "vitest run",
     "test:bundle": "tsx src/index.ts soc2 verify-bundle fixtures/evidence-bundle.json",
     "lint": "eslint src/",
@@ -51,7 +48,7 @@
   },
   "devDependencies": {
     "@types/node": "^20.19.0",
-    "pkg": "^5.8.1",
+    "esbuild": "0.28.2",
     "tsx": "^4.6.0",
     "typescript": "^5.3.0",
     "vitest": "^4.1.12"

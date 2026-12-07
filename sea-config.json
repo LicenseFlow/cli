@@ -1,0 +1,5 @@
+{
+  "main": "sea/licenseflow.cjs",
+  "output": "sea/licenseflow.blob",
+  "disableExperimentalSEAWarning": true
+}

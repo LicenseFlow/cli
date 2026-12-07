@@ -251,8 +251,22 @@ npm run dev -- validate KEY
 # Build
 npm run build
 
-# Create standalone binaries
-npm run pkg:all
+# Bundle into one CommonJS file (sea/licenseflow.cjs)
+npm run bundle
+```
+
+### Standalone binaries
+
+Binaries use Node's built-in [single executable applications](https://nodejs.org/api/single-executable-applications.html)
+instead of the deprecated `pkg` packager. Build on each target OS with Node 22+:
+
+```bash
+npm run bundle
+node --experimental-sea-config sea-config.json
+cp "$(command -v node)" sea/licenseflow          # licenseflow.exe on Windows
+npx postject@1.0.0-alpha.6 sea/licenseflow NODE_SEA_BLOB sea/licenseflow.blob \
+  --sentinel-fuse NODE_SEA_FUSE_fce680ab2cc467b6e072b8b5df1996b2
+# macOS only: add  --macho-segment-name NODE_SEA  then re-sign with  codesign --sign - sea/licenseflow
 ```
 
 ## License
